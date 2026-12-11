@@ -1,5 +1,29 @@
 ✅✅ Open Questions ✅✅
 
+Your API frequently executes:
+SELECT *
+FROM payments
+WHERE user_id = 101
+  AND status = 'SUCCESS'
+ORDER BY created_at DESC
+LIMIT 20;
+
+Question:
+How would you optimize this query?
+Explain:
+1. Which index would you create and why?
+2. Why does column order matter in a composite index?
+3. How would you verify whether PostgreSQL is actually using your index?
+
+
+A better index for this query is:
+CREATE INDEX idx_payments_user_status_created
+ON payments(user_id, status, created_at DESC);
+
+By default, database indexes sort data in Ascending (ASC) order. By explicitly defining created_at DESC, you are telling the database to store the dates in reverse chronological order (newest first) inside the index structure.
+
+This is specifically designed to eliminate the dreaded "Filesort" (an expensive in-memory or on-disk sorting operation) for queries that need the most recent data.
+
 ━━━━━━━━━━━━━━━ 📤 How to upload a 1 GB file on S3 ━━━━━━━━━━━━━━━
 
 Steps:

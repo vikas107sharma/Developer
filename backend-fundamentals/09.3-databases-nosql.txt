@@ -281,3 +281,33 @@ That is why:
 
 NoSQL prioritizes scalability/distribution
 SQL prioritizes consistency/transactions
+
+━━━━━━━━━━━━━━━ Postgress vs MySQL ━━━━━━━━━━━━━━━
+
+1. Handling JSON (The "NoSQL" inside SQL)
+PostgreSQL (JSONB with GIN Index) (Generalized Inverted Index):
+You can index the JSON object directly. It stores binary JSON (JSONB), making queries extremely fast.
+MySQL (JSON with Virtual Columns):
+MySQL stores JSON as text under the hood. To index it, you cannot index the JSON column directly.
+
+2. Partial Indexing (Saving RAM and Disk)
+Imagine you have an orders table with 100 million rows, but only 10,000 are status = 'PENDING'
+
+PostgreSQL (Partial Index):
+You can tell Postgres to only index the pending rows.
+MySQL:
+MySQL does not support partial indexes. You must index every single row in the table
+
+3. Native Data Types (Arrays vs. Joins)
+Postgres supports arrays natively.
+CREATE TABLE posts (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    tags TEXT[] -- Native array of strings
+);
+
+INSERT INTO posts (title, tags) VALUES 
+('Node API Architecture', ARRAY['nodejs', 'backend', 'api']),
+('Frontend React Tips',  ARRAY['frontend', 'react', 'javascript']),
+('Scaling Redis & Node', ARRAY['nodejs', 'redis', 'caching']);
+We can index it also: GIN maps individual array elements ('nodejs', 'backend', etc.) directly to row IDs (ctid).

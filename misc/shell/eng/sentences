@@ -125,3 +125,9 @@ For example, if the webhook fires four times, we generate four different IDs.
 As a result, four tickets are created.
 One possible solution is to store the request key in Redis with a 15-minute TTL.
 The drawback is that requests received after the TTL could still create duplicate tickets.
+
+Your sentence
+"Okay, that is correct, but, uh, is there— is this because of server load or— I mean, it's taking 4 seconds, but there could be other reasons also, like the server is not getting requests even, it is taking time to get requests, and then it may process it finish very fast."
+
+Better version
+"Is the delay caused by server load, or could there be other factors? For example, the request might be taking time to reach the server, even though the actual processing is fast."

@@ -499,3 +499,11 @@ except ValueError:
 
 # This line will never execute because the exception is re-raised
 print("DB connection closed.")  
+
+# ----------------------------------------- finally -----------------------------------------
+
+Operation	                              Behavior
+time.sleep(3)	                      Blocks the thread
+await asyncio.sleep(3)	              Suspends coroutine, event loop continues
+requests.get()	                      Blocking HTTP call
+aiohttp.get()	                      Non-blocking HTTP call
