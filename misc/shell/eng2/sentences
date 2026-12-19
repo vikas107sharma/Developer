@@ -131,3 +131,24 @@ Your sentence
 
 Better version
 "Is the delay caused by server load, or could there be other factors? For example, the request might be taking time to reach the server, even though the actual processing is fast."
+
+Your sentence:
+"To reduce the 5,000 outstanding or to keep it as hold."
+
+Better:
+"To reduce the outstanding amount by ₹5,000 or keep that amount on hold."
+
+Your sentence:
+"Then there could be the case that someone from the DMS side could collect these 5,000 also."
+
+Better:
+"Otherwise, someone from DMS might collect the same amount again."
+
+Your original:
+Since you have prod DB, you can tell me these details now only. No need to wait for migration to be run on prod.
+
+Instead of "now only", use:
+- Right now.
+- Already.
+- At this stage.
+- Without waiting.
